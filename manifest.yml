@@ -1,0 +1,39 @@
+modules:
+  jira:issuePanel:
+    - key: cutover-ready-issue-panel
+      resource: issue-panel-resource
+      resolver:
+        function: resolver
+      render: native
+      title: Cutover Ready
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+
+  jira:globalPage:
+    - key: cutover-ready-global-page
+      resource: global-page-resource
+      resolver:
+        function: resolver
+      render: native
+      title: Cutover Ready
+
+  function:
+    - key: resolver
+      handler: index.handler
+
+resources:
+  - key: issue-panel-resource
+    path: src/frontend/issue-panel.jsx
+  - key: global-page-resource
+    path: src/frontend/global-page.jsx
+
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/29324c92-daaa-42eb-ac89-f37bc8ebe75f
+
+permissions:
+  scopes:
+    # Read Jira projects and issue metadata (summary, issuetype, status, duedate, priority) for checklist matching and global readiness aggregation
+    - read:jira-work
+    # Persist and query per-issue cutover checklist states in Forge Key-Value Store (@forge/kvs)
+    - storage:app
